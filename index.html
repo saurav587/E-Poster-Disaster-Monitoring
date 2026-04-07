@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Poster | Disaster Monitoring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ar-cyan: #00f2ff;
+            --ar-blue: #0066ff;
+            --ar-red: #ff0044;
+            --ar-glow: rgba(0, 242, 255, 0.5);
+            --ar-red-glow: rgba(255, 0, 68, 0.8);
+            --glass: rgba(0, 20, 40, 0.6);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            /* Simple background without 3D rotation */
+            background: #00050a;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* 3D Scene removed for E-Poster look */
+
+        .hologram-container {
+            width: 100%;
+            max-width: 1400px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 20px;
+            position: relative;
+            background: rgba(0, 10, 20, 0.8); /* Added basic background tint */
+            padding: 20px;
+            border: 2px solid var(--ar-blue);
+        }
+
+        header {
+            grid-column: span 3;
+            text-align: center;
+            border-bottom: 2px solid var(--ar-cyan);
+            padding-bottom: 10px;
+            box-shadow: 0 10px 20px -10px var(--ar-cyan);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.5rem, 6vw, 4rem);
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow: 0 0 15px var(--ar-cyan);
+            color: var(--ar-cyan);
+        }
+
+        .comm-section {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px dashed var(--ar-cyan);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .comm-btn {
+            background: transparent;
+            border: 2px solid var(--ar-cyan);
+            color: var(--ar-cyan);
+            font-family: 'Orbitron', sans-serif;
+            padding: 15px;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .comm-btn.active {
+            color: var(--ar-red);
+            border-color: var(--ar-red);
+            background: rgba(255, 0, 68, 0.1);
+            box-shadow: 0 0 20px var(--ar-red-glow);
+        }
+
+        .comm-btn.active::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 68, 0.4), transparent);
+            animation: scan 1.5s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--ar-cyan);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .active .status-dot {
+            background: var(--ar-red);
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .ar-panel {
+            background: var(--glass);
+            border: 1px solid var(--ar-cyan);
+            border-radius: 5px;
+            padding: clamp(10px, 3vw, 20px);
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 0 15px rgba(0, 242, 255, 0.1);
+        }
+
+        .ar-panel::before, .ar-panel::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--ar-cyan);
+        }
+        .ar-panel::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+        .ar-panel::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+            color: var(--ar-cyan);
+            margin-top: 0;
+        }
+
+        .ar-content {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            line-height: 1.4;
+            list-style: none;
+            padding: 0;
+        }
+
+        .ar-content li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .ar-content li::before {
+            content: "[+]";
+            position: absolute; left: 0;
+            color: var(--ar-cyan);
+        }
+
+        .ar-visual {
+            width: 100%; height: 180px;
+            background: #000;
+            margin-top: 15px;
+            border: 1px solid var(--ar-blue);
+        }
+
+        /* Restore PROBLEM_MAP.JPG link */
+        .ar-visual img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+
+        .central-hub { display: flex; flex-direction: column; gap: 20px; }
+
+        /* Rotate animation removed */
+        .poster-center {
+            flex-grow: 1;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px dashed var(--ar-cyan);
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        /* Restore METHODOLOGY_DIAGRAM.JPG link */
+        .poster-center img { width: 80%; max-width: 300px; border-radius: 50%; }
+
+        footer {
+            grid-column: span 3;
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--ar-cyan);
+            padding: 10px 0;
+            border-top: 1px solid rgba(0, 242, 255, 0.2);
+            margin-top: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .hologram-container { grid-template-columns: 1fr 1fr; }
+            header, footer, .central-hub { grid-column: span 2; }
+            .central-hub { order: -1; }
+        }
+
+        @media (max-width: 600px) {
+            .hologram-container { grid-template-columns: 1fr; }
+            header, footer, .central-hub { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="commAudio" src="audio-file-name.mp3" loop></audio>
+
+<div class="hologram-container">
+    <header>
+        <h1>🌎SATELLITE DISASTER MONITORING</h1>
+    </header>
+
+    <div class="ar-panel">
+        <div class="comm-section">
+            <button id="btnComm" class="comm-btn" onclick="handleComm()">
+                <div class="status-dot"></div>
+                <span id="commLabel">Connect📡</span>
+            </button>
+        </div>
+
+        <h2>Problem Statement⚠️</h2>
+        <ul class="ar-content">
+            <li>Delayed ground communication during floods/quakes,</li>
+            <li>Inaccurate hazard zone assessment in remote areas,</li>
+        </ul>
+        <div class="ar-visual">
+            <img src="problem_map.jpg" alt="Problem Map">
+        </div>
+    </div>
+
+    <div class="central-hub">
+        <div class="ar-panel" style="text-align: center;">
+            <div id="sysStatus" style="color: var(--ar-cyan); font-weight: bold;">SYSTEM STATUS: ONLINE</div>
+        </div>
+        <div class="poster-center">
+            <img src="methodology_diagram.jpg" alt="Methodology Diagram">
+        </div>
+        <div class="ar-panel">
+            <p style="text-align: center; color: var(--ar-cyan);"><li>Submited By: Muskan Tanwar</li>
+            <li>Course: MBBS Student</li></p>
+        </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="ar-panel">
+            <h2>Methodology</h2>
+            <ul class="ar-content">
+                <li>Satellite Telemetry for 24/7 data transmission,</li>
+                <li>GIS Mapping for spatial analysis,</li>
+            </ul>
+        </div>
+        <div class="ar-panel">
+            <h2>Solution✅</h2>
+            <ul class="ar-content">
+                <li>Real-time Awareness</li>
+                <li>Strategic Evacuation</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        USE OF SATELLITE COMMUNICATION & GIS IN DISASTER MONITORING🌐
+    </footer>
+</div>
+
+<script>
+    function handleComm() {
+        const audio = document.getElementById('commAudio');
+        const btn = document.getElementById('btnComm');
+        const label = document.getElementById('commLabel');
+        const status = document.getElementById('sysStatus');
+
+        // Check for audio blocked by browser first
+        if (audio.paused) {
+            audio.play().catch(e => console.log("Audio play blocked by browser. Please interact with the page first."));
+            btn.classList.add('active');
+            label.innerText = "Live Connection....‼️";
+            status.innerText = "SYSTEM STATUS: RECEIVING SIGNAL";
+            status.style.color = "#ff0044";
+        } else {
+            audio.pause();
+            btn.classList.remove('active');
+            label.innerText = "Establish Comm";
+            status.innerText = "SYSTEM STATUS: ONLINE";
+            status.style.color = "#00f2ff";
+        }
+    }
+</script>
+
+</body>
+</html>
